@@ -1,0 +1,10 @@
+MarkItDown Converter - Test Sample
+=================================
+
+This is a small sample document for testing the converter.
+
+- Add or drag this file into the app.
+- Choose the temporary output option.
+- Drag the finished Markdown file from the results list into a chat or editor.
+
+If you can read this sentence in the converted file, the conversion worked.

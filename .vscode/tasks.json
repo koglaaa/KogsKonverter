@@ -1,0 +1,53 @@
+{
+  // Run with Ctrl+Shift+B (default task) or Terminal > Run Task...
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Convert folder to Markdown (pick folder)",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile", "-ExecutionPolicy", "Bypass",
+        "-File", "${workspaceFolder}\\Convert-ToMarkdown.ps1",
+        "-NoPause"
+      ],
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "focus": true, "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Convert folder to Markdown (type path)",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile", "-ExecutionPolicy", "Bypass",
+        "-File", "${workspaceFolder}\\Convert-ToMarkdown.ps1",
+        "-NoPause",
+        "${input:folderPath}"
+      ],
+      "group": "build",
+      "presentation": { "reveal": "always", "focus": true, "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Re-convert everything in a folder (-Force)",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile", "-ExecutionPolicy", "Bypass",
+        "-File", "${workspaceFolder}\\Convert-ToMarkdown.ps1",
+        "-NoPause", "-Force"
+      ],
+      "group": "build",
+      "presentation": { "reveal": "always", "focus": true, "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "folderPath",
+      "type": "promptString",
+      "description": "Full path of the folder to convert (e.g. C:\\Users\\you\\Documents\\Reports)"
+    }
+  ]
+}

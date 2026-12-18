@@ -1,0 +1,14 @@
+{
+  // Press F5 to run (or debug) the converter. Needs the PowerShell extension.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Convert folder to Markdown",
+      "type": "PowerShell",
+      "request": "launch",
+      "script": "${workspaceFolder}\\Convert-ToMarkdown.ps1",
+      "args": ["-NoPause"],
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}
