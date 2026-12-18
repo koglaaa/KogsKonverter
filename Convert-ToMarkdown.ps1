@@ -514,10 +514,10 @@ function Invoke-Conversion([string[]]$Paths, [bool]$Recurse, [bool]$ForceConvert
 $script:WindowXaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="MarkItDown Converter" Width="760" Height="860" MinWidth="560" MinHeight="520"
+        Title="MarkItDown Converter" Width="620" Height="700" MinWidth="460" MinHeight="420"
         WindowStartupLocation="CenterScreen" AllowDrop="True" UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display"
-        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13"
         Background="{DynamicResource Base}" Foreground="{DynamicResource TextPrimary}">
   <Window.Resources>
     <!--THEME-->
@@ -542,36 +542,36 @@ $script:WindowXaml = @'
     </Style>
     <Style x:Key="Icon" TargetType="TextBlock">
       <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets"/>
-      <Setter Property="FontSize" Value="16"/>
+      <Setter Property="FontSize" Value="14"/>
       <Setter Property="VerticalAlignment" Value="Center"/>
     </Style>
     <Style x:Key="CardIcon" TargetType="TextBlock" BasedOn="{StaticResource Icon}">
-      <Setter Property="FontSize" Value="20"/>
-      <Setter Property="Margin" Value="2,0,18,0"/>
+      <Setter Property="FontSize" Value="16"/>
+      <Setter Property="Margin" Value="0,0,12,0"/>
     </Style>
     <Style x:Key="Caption" TargetType="TextBlock">
-      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="FontSize" Value="11.5"/>
       <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
       <Setter Property="TextWrapping" Value="Wrap"/>
     </Style>
     <Style x:Key="SectionHeader" TargetType="TextBlock">
       <Setter Property="FontWeight" Value="SemiBold"/>
-      <Setter Property="Margin" Value="0,28,0,8"/>
+      <Setter Property="Margin" Value="0,14,0,6"/>
     </Style>
     <Style x:Key="Card" TargetType="Border">
       <Setter Property="Background" Value="{StaticResource CardFill}"/>
       <Setter Property="BorderBrush" Value="{StaticResource CardStroke}"/>
       <Setter Property="BorderThickness" Value="1"/>
       <Setter Property="CornerRadius" Value="4"/>
-      <Setter Property="Padding" Value="16,12"/>
-      <Setter Property="MinHeight" Value="68"/>
+      <Setter Property="Padding" Value="12,6"/>
+      <Setter Property="MinHeight" Value="46"/>
     </Style>
     <Style x:Key="ExpanderBody" TargetType="Border">
       <Setter Property="Background" Value="{StaticResource CardFillSecondary}"/>
       <Setter Property="BorderBrush" Value="{StaticResource CardStroke}"/>
       <Setter Property="BorderThickness" Value="1,0,1,1"/>
       <Setter Property="CornerRadius" Value="0,0,4,4"/>
-      <Setter Property="Padding" Value="16,12"/>
+      <Setter Property="Padding" Value="12,8"/>
     </Style>
 
     <!-- One button template; each style supplies its hover/pressed colors as resources. Tag = icon glyph. -->
@@ -579,8 +579,8 @@ $script:WindowXaml = @'
       <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
               BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4" SnapsToDevicePixels="True">
         <StackPanel Orientation="Horizontal" Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center">
-          <TextBlock x:Name="Glyph" Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Margin="0,0,8,0"
-                     FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center"
+          <TextBlock x:Name="Glyph" Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Margin="0,0,6,0"
+                     FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13" VerticalAlignment="Center"
                      Foreground="{TemplateBinding Foreground}"/>
           <ContentPresenter x:Name="Cp" VerticalAlignment="Center" RecognizesAccessKey="True"/>
         </StackPanel>
@@ -608,8 +608,8 @@ $script:WindowXaml = @'
       <Setter Property="BorderBrush" Value="{StaticResource ControlStroke}"/>
       <Setter Property="BorderThickness" Value="1"/>
       <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
-      <Setter Property="Padding" Value="11,5,11,6"/>
-      <Setter Property="MinHeight" Value="32"/>
+      <Setter Property="Padding" Value="10,3,10,4"/>
+      <Setter Property="MinHeight" Value="28"/>
       <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
     </Style>
     <Style x:Key="AccentButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
@@ -630,9 +630,9 @@ $script:WindowXaml = @'
       </Style.Resources>
       <Setter Property="Background" Value="Transparent"/>
       <Setter Property="BorderBrush" Value="Transparent"/>
-      <Setter Property="Padding" Value="7"/>
-      <Setter Property="MinHeight" Value="30"/>
-      <Setter Property="MinWidth" Value="30"/>
+      <Setter Property="Padding" Value="5"/>
+      <Setter Property="MinHeight" Value="24"/>
+      <Setter Property="MinWidth" Value="24"/>
     </Style>
 
     <Style x:Key="ToggleSwitch" TargetType="CheckBox">
@@ -642,16 +642,16 @@ $script:WindowXaml = @'
         <Setter.Value>
           <ControlTemplate TargetType="CheckBox">
             <StackPanel Orientation="Horizontal" Background="Transparent">
-              <TextBlock x:Name="State" Text="Off" Width="28" Margin="0,0,10,0" VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}"/>
-              <Grid Width="40" Height="20">
-                <Border x:Name="Track" CornerRadius="10" BorderThickness="1" Background="{StaticResource ToggleOffFill}" BorderBrush="{StaticResource ToggleOffStroke}"/>
-                <Ellipse x:Name="Knob" Width="12" Height="12" HorizontalAlignment="Left" Margin="4,0,0,0" Fill="{StaticResource ToggleOffStroke}"/>
+              <TextBlock x:Name="State" Text="Off" Width="24" Margin="0,0,6,0" VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}"/>
+              <Grid Width="36" Height="18">
+                <Border x:Name="Track" CornerRadius="9" BorderThickness="1" Background="{StaticResource ToggleOffFill}" BorderBrush="{StaticResource ToggleOffStroke}"/>
+                <Ellipse x:Name="Knob" Width="10" Height="10" HorizontalAlignment="Left" Margin="4,0,4,0" Fill="{StaticResource ToggleOffStroke}"/>
               </Grid>
             </StackPanel>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="Knob" Property="Width" Value="14"/>
-                <Setter TargetName="Knob" Property="Height" Value="14"/>
+                <Setter TargetName="Knob" Property="Width" Value="12"/>
+                <Setter TargetName="Knob" Property="Height" Value="12"/>
                 <Setter TargetName="Knob" Property="Margin" Value="3,0,3,0"/>
               </Trigger>
               <Trigger Property="IsChecked" Value="True">
@@ -670,18 +670,18 @@ $script:WindowXaml = @'
 
     <Style TargetType="RadioButton">
       <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
-      <Setter Property="Margin" Value="0,5"/>
+      <Setter Property="Margin" Value="0,3"/>
       <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="RadioButton">
             <Grid Background="Transparent">
               <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
-              <Grid Width="20" Height="20" VerticalAlignment="Top" Margin="0,0,0,0">
+              <Grid Width="16" Height="16" VerticalAlignment="Top" Margin="0,1,0,0">
                 <Ellipse x:Name="Outer" Fill="{StaticResource ToggleOffFill}" Stroke="{StaticResource ToggleOffStroke}" StrokeThickness="1"/>
-                <Ellipse x:Name="Dot" Width="8" Height="8" Fill="{StaticResource TextOnAccent}" Visibility="Collapsed"/>
+                <Ellipse x:Name="Dot" Width="6" Height="6" Fill="{StaticResource TextOnAccent}" Visibility="Collapsed"/>
               </Grid>
-              <ContentPresenter Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center"/>
+              <ContentPresenter Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center"/>
             </Grid>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Outer" Property="Fill" Value="{StaticResource SubtleHover}"/></Trigger>
@@ -692,8 +692,8 @@ $script:WindowXaml = @'
               </Trigger>
               <MultiTrigger>
                 <MultiTrigger.Conditions><Condition Property="IsChecked" Value="True"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions>
-                <Setter TargetName="Dot" Property="Width" Value="10"/>
-                <Setter TargetName="Dot" Property="Height" Value="10"/>
+                <Setter TargetName="Dot" Property="Width" Value="8"/>
+                <Setter TargetName="Dot" Property="Height" Value="8"/>
               </MultiTrigger>
               <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger>
             </ControlTemplate.Triggers>
@@ -710,12 +710,12 @@ $script:WindowXaml = @'
         <Setter.Value>
           <ControlTemplate TargetType="ToggleButton">
             <Border x:Name="Bd" Background="{StaticResource CardFill}" BorderBrush="{StaticResource CardStroke}" BorderThickness="1"
-                    CornerRadius="4" Padding="16,12,12,12" MinHeight="68">
+                    CornerRadius="4" Padding="12,6,8,6" MinHeight="46">
               <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                 <ContentPresenter VerticalAlignment="Center"/>
-                <Border x:Name="Chevron" Grid.Column="1" Width="32" Height="32" CornerRadius="4" Margin="8,0,0,0" Background="Transparent">
-                  <TextBlock x:Name="ChevronGlyph" Style="{StaticResource Icon}" FontSize="12" Text="&#xE70D;"
+                <Border x:Name="Chevron" Grid.Column="1" Width="26" Height="26" CornerRadius="4" Margin="6,0,0,0" Background="Transparent">
+                  <TextBlock x:Name="ChevronGlyph" Style="{StaticResource Icon}" FontSize="10" Text="&#xE70D;"
                              HorizontalAlignment="Center" RenderTransformOrigin="0.5,0.5"/>
                 </Border>
               </Grid>
@@ -738,8 +738,8 @@ $script:WindowXaml = @'
       <Setter Property="CaretBrush" Value="{StaticResource TextPrimary}"/>
       <Setter Property="Background" Value="{StaticResource ControlFill}"/>
       <Setter Property="BorderBrush" Value="{StaticResource ControlStroke}"/>
-      <Setter Property="Padding" Value="8,5"/>
-      <Setter Property="MinHeight" Value="32"/>
+      <Setter Property="Padding" Value="8,3"/>
+      <Setter Property="MinHeight" Value="28"/>
       <Setter Property="VerticalContentAlignment" Value="Center"/>
       <Setter Property="Template">
         <Setter.Value>
@@ -766,7 +766,7 @@ $script:WindowXaml = @'
       <Setter Property="IsReadOnly" Value="True"/>
       <Setter Property="TextWrapping" Value="Wrap"/>
       <Setter Property="FontFamily" Value="Cascadia Mono, Consolas"/>
-      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="FontSize" Value="11"/>
       <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
       <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
       <Setter Property="Template">
@@ -796,7 +796,7 @@ $script:WindowXaml = @'
       <Setter Property="Background" Value="Transparent"/>
       <Setter Property="BorderThickness" Value="0"/>
       <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
-      <Setter Property="Padding" Value="0,4"/>
+      <Setter Property="Padding" Value="0,2"/>
       <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
       <Setter Property="Template">
         <Setter.Value><ControlTemplate TargetType="ListBox"><ScrollViewer Focusable="False" Padding="{TemplateBinding Padding}"><ItemsPresenter/></ScrollViewer></ControlTemplate></Setter.Value>
@@ -804,7 +804,7 @@ $script:WindowXaml = @'
     </Style>
     <Style TargetType="ListBoxItem">
       <Setter Property="Margin" Value="4,1"/>
-      <Setter Property="Padding" Value="12,6,6,6"/>
+      <Setter Property="Padding" Value="10,3,4,3"/>
       <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
       <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
       <Setter Property="Template">
@@ -812,7 +812,7 @@ $script:WindowXaml = @'
           <ControlTemplate TargetType="ListBoxItem">
             <Grid>
               <Border x:Name="Bd" CornerRadius="4" Background="Transparent"/>
-              <Border x:Name="Pill" Width="3" Height="16" CornerRadius="1.5" HorizontalAlignment="Left" Background="{StaticResource Accent}" Visibility="Collapsed"/>
+              <Border x:Name="Pill" Width="3" Height="14" CornerRadius="1.5" HorizontalAlignment="Left" Background="{StaticResource Accent}" Visibility="Collapsed"/>
               <ContentPresenter Margin="{TemplateBinding Padding}"/>
             </Grid>
             <ControlTemplate.Triggers>
@@ -877,50 +877,50 @@ $script:WindowXaml = @'
     <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
 
     <ScrollViewer x:Name="Page" VerticalScrollBarVisibility="Auto" Focusable="False">
-      <StackPanel Margin="32,16,32,28" MaxWidth="980">
-        <TextBlock Text="Convert documents to Markdown" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="28" FontWeight="SemiBold"/>
-        <TextBlock Margin="0,4,0,0" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap"
+      <StackPanel Margin="20,10,20,16" MaxWidth="900">
+        <TextBlock Text="Convert documents to Markdown" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="20" FontWeight="SemiBold"/>
+        <TextBlock Margin="0,2,0,0" Style="{StaticResource Caption}"
                    Text="Turn PDFs, Office files, web pages, e-books and more into Markdown you can paste, search or feed to other tools."/>
 
         <TextBlock Style="{StaticResource SectionHeader}" Text="Documents"/>
         <Grid x:Name="InputsArea">
-          <Grid x:Name="DropZone" MinHeight="184">
+          <Grid x:Name="DropZone" MinHeight="120">
             <Rectangle x:Name="DropOutline" RadiusX="8" RadiusY="8" Fill="{StaticResource CardFill}" Stroke="{StaticResource DashStroke}"
                        StrokeThickness="1" StrokeDashArray="5 3"/>
-            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24,28">
-              <TextBlock x:Name="DropGlyph" Style="{StaticResource Icon}" Text="&#xE896;" FontSize="32" Foreground="{StaticResource Accent}" HorizontalAlignment="Center"/>
-              <TextBlock Text="Drop files or folders here" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,12,0,4"/>
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16,14">
+              <TextBlock x:Name="DropGlyph" Style="{StaticResource Icon}" Text="&#xE896;" FontSize="22" Foreground="{StaticResource Accent}" HorizontalAlignment="Center"/>
+              <TextBlock Text="Drop files or folders here" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,6,0,2"/>
               <TextBlock Style="{StaticResource Caption}" TextAlignment="Center" MaxWidth="440"
                          Text="PDF, Word, PowerPoint, Excel, HTML, CSV, JSON, XML, EPUB, Outlook, Jupyter, text and RTF files"/>
-              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,18,0,0">
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
                 <Button x:Name="AddFilesEmpty" Tag="&#xE8E5;" Content="Add files"/>
-                <Button x:Name="AddFoldersEmpty" Tag="&#xE8F4;" Content="Add folders" Margin="8,0,0,0"/>
+                <Button x:Name="AddFoldersEmpty" Tag="&#xE8F4;" Content="Add folders" Margin="6,0,0,0"/>
               </StackPanel>
             </StackPanel>
           </Grid>
           <Border x:Name="InputCard" Style="{StaticResource Card}" Padding="0" Visibility="Collapsed">
             <DockPanel>
-              <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource CardStroke}" BorderThickness="0,1,0,0" Padding="16,10,12,10">
+              <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource CardStroke}" BorderThickness="0,1,0,0" Padding="12,6,8,6">
                 <DockPanel>
                   <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                     <Button x:Name="AddFiles" Tag="&#xE8E5;" Content="Add files"/>
-                    <Button x:Name="AddFolders" Tag="&#xE8F4;" Content="Add folders" Margin="8,0,0,0"/>
-                    <Button x:Name="ClearInputs" Tag="&#xE74D;" Content="Clear" Margin="8,0,0,0"/>
+                    <Button x:Name="AddFolders" Tag="&#xE8F4;" Content="Add folders" Margin="6,0,0,0"/>
+                    <Button x:Name="ClearInputs" Tag="&#xE74D;" Content="Clear" Margin="6,0,0,0"/>
                   </StackPanel>
                   <TextBlock x:Name="InputCount" Style="{StaticResource Caption}" VerticalAlignment="Center"/>
                 </DockPanel>
               </Border>
-              <ListBox x:Name="InputList" SelectionMode="Extended" MaxHeight="232" AutomationProperties.Name="Documents to convert">
+              <ListBox x:Name="InputList" SelectionMode="Extended" MaxHeight="170" AutomationProperties.Name="Documents to convert">
                 <ListBox.ItemTemplate>
                   <DataTemplate>
                     <Grid>
                       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                      <TextBlock Style="{StaticResource Icon}" Text="{Binding Glyph}" FontSize="20" Foreground="{StaticResource TextSecondary}" Margin="0,0,14,0"/>
+                      <TextBlock Style="{StaticResource Icon}" Text="{Binding Glyph}" FontSize="16" Foreground="{StaticResource TextSecondary}" Margin="0,0,10,0"/>
                       <StackPanel Grid.Column="1" VerticalAlignment="Center">
                         <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
                         <TextBlock Text="{Binding Location}" Style="{StaticResource Caption}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
                       </StackPanel>
-                      <Button Grid.Column="2" Style="{StaticResource SubtleButton}" Tag="&#xE711;" ToolTip="Remove" AutomationProperties.Name="Remove" Margin="8,0,0,0"/>
+                      <Button Grid.Column="2" Style="{StaticResource SubtleButton}" Tag="&#xE711;" ToolTip="Remove" AutomationProperties.Name="Remove" Margin="6,0,0,0"/>
                     </Grid>
                   </DataTemplate>
                 </ListBox.ItemTemplate>
@@ -965,7 +965,7 @@ $script:WindowXaml = @'
             </Grid>
           </ToggleButton>
           <Border Style="{StaticResource ExpanderBody}" Visibility="{Binding IsChecked, ElementName=SaveToggle, Converter={StaticResource BoolToVis}}">
-            <StackPanel Margin="40,0,0,0">
+            <StackPanel Margin="28,0,0,0">
               <RadioButton x:Name="ModeTemp" GroupName="Mode" IsChecked="True" Tag="Temporary folder">
                 <StackPanel>
                   <TextBlock Text="Temporary folder"/>
@@ -975,10 +975,10 @@ $script:WindowXaml = @'
               <RadioButton x:Name="ModeBeside" GroupName="Mode" Tag="Next to each original" Content="Next to each original"/>
               <RadioButton x:Name="ModeSubfolder" GroupName="Mode" Tag="In a markdown folder" Content="In a &#x201C;markdown&#x201D; folder next to each original"/>
               <RadioButton x:Name="ModeFolder" GroupName="Mode" Tag="In a folder you choose" Content="In a folder you choose"/>
-              <Grid x:Name="DestinationRow" Margin="30,4,0,6" Visibility="Collapsed">
+              <Grid x:Name="DestinationRow" Margin="24,2,0,4" Visibility="Collapsed">
                 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                 <TextBox x:Name="Destination" AutomationProperties.Name="Destination folder"/>
-                <Button x:Name="BrowseDestination" Grid.Column="1" Tag="&#xE838;" Content="Browse" Margin="8,0,0,0"/>
+                <Button x:Name="BrowseDestination" Grid.Column="1" Tag="&#xE838;" Content="Browse" Margin="6,0,0,0"/>
               </Grid>
             </StackPanel>
           </Border>
@@ -986,28 +986,28 @@ $script:WindowXaml = @'
 
         <StackPanel x:Name="ResultsSection" Visibility="Collapsed">
           <TextBlock Style="{StaticResource SectionHeader}" Text="Converted files"/>
-          <Border x:Name="InfoBar" CornerRadius="4" BorderThickness="1" BorderBrush="{StaticResource CardStroke}" Padding="16,12" Margin="0,0,0,8" Visibility="Collapsed">
+          <Border x:Name="InfoBar" CornerRadius="4" BorderThickness="1" BorderBrush="{StaticResource CardStroke}" Padding="12,8" Margin="0,0,0,6" Visibility="Collapsed">
             <Grid>
               <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
-              <TextBlock x:Name="InfoIcon" Style="{StaticResource Icon}" VerticalAlignment="Top" Margin="0,2,12,0"/>
+              <TextBlock x:Name="InfoIcon" Style="{StaticResource Icon}" VerticalAlignment="Top" Margin="0,1,10,0"/>
               <TextBlock Grid.Column="1" TextWrapping="Wrap"><Run x:Name="InfoTitle" FontWeight="SemiBold"/><Run Text="  "/><Run x:Name="InfoMessage"/></TextBlock>
             </Grid>
           </Border>
           <Border x:Name="ResultsCard" Style="{StaticResource Card}" Padding="0" Visibility="Collapsed">
             <DockPanel>
-              <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource CardStroke}" BorderThickness="0,1,0,0" Padding="16,10,12,10">
+              <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource CardStroke}" BorderThickness="0,1,0,0" Padding="12,6,8,6">
                 <DockPanel>
                   <Button x:Name="ShowInFolder" DockPanel.Dock="Right" Tag="&#xE838;" Content="Show in folder"/>
                   <TextBlock Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,12,0"
                              Text="Drag files into another app, or double-click one to open it."/>
                 </DockPanel>
               </Border>
-              <ListBox x:Name="ResultList" SelectionMode="Extended" MaxHeight="260" AutomationProperties.Name="Converted files">
+              <ListBox x:Name="ResultList" SelectionMode="Extended" MaxHeight="190" AutomationProperties.Name="Converted files">
                 <ListBox.ItemTemplate>
                   <DataTemplate>
                     <Grid>
                       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
-                      <TextBlock Style="{StaticResource Icon}" Text="&#xE8A5;" FontSize="20" Foreground="{StaticResource TextSecondary}" Margin="0,0,14,0"/>
+                      <TextBlock Style="{StaticResource Icon}" Text="&#xE8A5;" FontSize="16" Foreground="{StaticResource TextSecondary}" Margin="0,0,10,0"/>
                       <StackPanel Grid.Column="1" VerticalAlignment="Center">
                         <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
                         <TextBlock Text="{Binding Folder}" Style="{StaticResource Caption}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
@@ -1020,7 +1020,7 @@ $script:WindowXaml = @'
           </Border>
         </StackPanel>
 
-        <ToggleButton x:Name="ActivityToggle" Style="{StaticResource ExpanderHeader}" Margin="0,28,0,0" AutomationProperties.Name="Activity">
+        <ToggleButton x:Name="ActivityToggle" Style="{StaticResource ExpanderHeader}" Margin="0,14,0,0" AutomationProperties.Name="Activity">
           <Grid>
             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
             <TextBlock Style="{StaticResource CardIcon}" Text="&#xE81C;"/>
@@ -1031,19 +1031,19 @@ $script:WindowXaml = @'
           </Grid>
         </ToggleButton>
         <Border Style="{StaticResource ExpanderBody}" Visibility="{Binding IsChecked, ElementName=ActivityToggle, Converter={StaticResource BoolToVis}}">
-          <TextBox x:Name="Log" Style="{StaticResource LogBox}" Height="200" AutomationProperties.Name="Activity log"/>
+          <TextBox x:Name="Log" Style="{StaticResource LogBox}" Height="140" AutomationProperties.Name="Activity log"/>
         </Border>
       </StackPanel>
     </ScrollViewer>
 
-    <Border Grid.Row="1" Background="{StaticResource FooterFill}" BorderBrush="{StaticResource CardStroke}" BorderThickness="0,1,0,0" Padding="32,14">
-      <Grid MaxWidth="980">
+    <Border Grid.Row="1" Background="{StaticResource FooterFill}" BorderBrush="{StaticResource CardStroke}" BorderThickness="0,1,0,0" Padding="20,8">
+      <Grid MaxWidth="900">
         <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
         <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
           <TextBlock x:Name="Status" Foreground="{StaticResource TextSecondary}" TextTrimming="CharacterEllipsis"/>
-          <ProgressBar x:Name="Progress" Margin="0,8,0,0" Visibility="Collapsed"/>
+          <ProgressBar x:Name="Progress" Margin="0,6,0,0" Visibility="Collapsed"/>
         </StackPanel>
-        <Button x:Name="ConvertButton" Grid.Column="1" Style="{StaticResource AccentButton}" Content="Convert" MinWidth="120"/>
+        <Button x:Name="ConvertButton" Grid.Column="1" Style="{StaticResource AccentButton}" Content="Convert" MinWidth="100"/>
       </Grid>
     </Border>
   </Grid>
