@@ -1,6 +1,6 @@
 <#
   Convert-ToMarkdown.ps1
-  Converts documents to Markdown using Microsoft's MarkItDown.
+  Morrow Utility: the Markdown converter. Converts documents to Markdown using Microsoft's MarkItDown.
   In command-line mode, Markdown files are saved beside their source documents.
 
   Run without arguments for the drag-and-drop graphical app. The command-line
@@ -514,7 +514,7 @@ function Invoke-Conversion([string[]]$Paths, [bool]$Recurse, [bool]$ForceConvert
 $script:WindowXaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="MarkItDown Converter" Width="620" Height="700" MinWidth="460" MinHeight="420"
+        Title="Morrow Utility" Width="620" Height="700" MinWidth="460" MinHeight="420"
         WindowStartupLocation="CenterScreen" AllowDrop="True" UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display"
         FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13"
@@ -527,10 +527,10 @@ $script:WindowXaml = @'
       <DrawingImage.Drawing>
         <DrawingGroup>
           <GeometryDrawing Brush="Transparent" Geometry="M0,0 H64 V64 H0 Z"/>
-          <GeometryDrawing Brush="#183752"><GeometryDrawing.Geometry><EllipseGeometry Center="32,32" RadiusX="28" RadiusY="28"/></GeometryDrawing.Geometry></GeometryDrawing>
-          <GeometryDrawing Brush="White" Geometry="M10,4 L39,4 L60,25 L60,60 L10,60 Z"><GeometryDrawing.Pen><Pen Brush="#183752" Thickness="2"/></GeometryDrawing.Pen></GeometryDrawing>
-          <GeometryDrawing Brush="#6FBECC" Geometry="M39,4 L39,25 L60,25 Z"/>
-          <GeometryDrawing Geometry="M18,35 L51,35 M18,43 L51,43 M18,51 L43,51"><GeometryDrawing.Pen><Pen Brush="#1F7E97" Thickness="2.5" StartLineCap="Round" EndLineCap="Round"/></GeometryDrawing.Pen></GeometryDrawing>
+          <GeometryDrawing Brush="#087B83"><GeometryDrawing.Geometry><RectangleGeometry Rect="0,0,64,64" RadiusX="13" RadiusY="13"/></GeometryDrawing.Geometry></GeometryDrawing>
+          <DrawingGroup Transform="0.3 0 0 0.3 9.4 18.2">
+            <GeometryDrawing Brush="White" Geometry="M8,84 L14,81 56,8 98,81 104,84 H82 V82 L83,79 56,37 29,79 30,82 V84 Z M47,84 L53,81 95,8 137,81 143,84 H121 V82 L122,79 95,37 68,79 69,82 V84 Z"/>
+          </DrawingGroup>
         </DrawingGroup>
       </DrawingImage.Drawing>
     </DrawingImage>
@@ -878,7 +878,10 @@ $script:WindowXaml = @'
 
     <ScrollViewer x:Name="Page" VerticalScrollBarVisibility="Auto" Focusable="False">
       <StackPanel Margin="20,10,20,16" MaxWidth="900">
-        <TextBlock Text="Convert documents to Markdown" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="20" FontWeight="SemiBold"/>
+        <!-- The logo file beside this script takes the place of the name -->
+        <TextBlock x:Name="BrandName" Text="Morrow Utility" FontFamily="Georgia" FontSize="22" FontWeight="Bold"/>
+        <Image x:Name="BrandLogo" Height="34" HorizontalAlignment="Left" Visibility="Collapsed" AutomationProperties.Name="Morrow Utility"/>
+        <TextBlock Margin="0,8,0,0" Text="Markdown converter" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="16" FontWeight="SemiBold"/>
         <TextBlock Margin="0,2,0,0" Style="{StaticResource Caption}"
                    Text="Turn PDFs, Office files, web pages, e-books and more into Markdown you can paste, search or feed to other tools."/>
 
@@ -1071,12 +1074,8 @@ function Get-ThemeBrushes([bool]$Dark) {
            TextOnAccent = 'FFFFFFFF'; TextOnAccentPressed = 'B3FFFFFF'
            SuccessBg = 'FFDFF6DD'; SuccessFg = 'FF0F7B0F'; ErrorBg = 'FFFDE7E9'; ErrorFg = 'FFC42B1C'; CautionBg = 'FFFFF4CE'; CautionFg = 'FF9D5D00' }
     }
-    # The user's accent color: Windows uses a darker shade on light backgrounds and a lighter one on dark.
-    $palette = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Accent' -ErrorAction SilentlyContinue).AccentPalette
-    $accent = if ($palette.Count -ge 32) {
-        $i = if ($Dark) { 4 } else { 16 }
-        '{0:X2}{1:X2}{2:X2}' -f $palette[$i], $palette[$i + 1], $palette[$i + 2]
-    } elseif ($Dark) { '60CDFF' } else { '005FB8' }
+    # The color of Morrow Utility, lighter on dark backgrounds.
+    $accent = if ($Dark) { '63C5CC' } else { '087B83' }
     $t.Accent = "FF$accent"; $t.AccentHover = "E6$accent"; $t.AccentPressed = "CC$accent"
     ($t.GetEnumerator() | ForEach-Object { "<SolidColorBrush x:Key=`"$($_.Key)`" Color=`"#$($_.Value)`"/>" }) -join "`n"
 }
@@ -1110,6 +1109,13 @@ function Start-ConverterGui {
     $window.Icon = if ($iconFile -and (Test-Path -LiteralPath $iconFile -PathType Leaf)) {
         [System.Windows.Media.Imaging.BitmapFrame]::Create([Uri]$iconFile)
     } else { & $brush 'AppIcon' }
+    $logoFile = if ($PSScriptRoot) { Join-Path $PSScriptRoot $(if ($dark) { 'morrow-utility-reverse.png' } else { 'morrow-utility.png' }) }
+    if ($logoFile -and (Test-Path -LiteralPath $logoFile -PathType Leaf)) {
+        $ui.BrandLogo.Source = [System.Windows.Media.Imaging.BitmapFrame]::Create([Uri]$logoFile)
+        [System.Windows.Media.RenderOptions]::SetBitmapScalingMode($ui.BrandLogo, 'HighQuality')
+        $ui.BrandLogo.Visibility = 'Visible'
+        $ui.BrandName.Visibility = 'Collapsed'
+    }
 
     # Windows 11: dark title bar to match the theme, and the Mica backdrop (22H2+; older systems keep the solid base color).
     $window.Add_SourceInitialized({
